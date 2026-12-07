@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -44,7 +46,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.BuildConfig
 import com.example.auth.signOut
+import com.example.core.ensureLocalAppCheckDebugSecret
+import com.example.core.readLocalAppCheckDebugSecret
 import com.example.model.LanguageMode
 import com.example.model.ThemeMode
 import com.example.model.UiState
@@ -86,8 +91,18 @@ fun SettingsScreen(
         }
     )
 
+    var appCheckDebugToken by remember {
+        mutableStateOf(if (BuildConfig.DEBUG) readLocalAppCheckDebugSecret(context) else null)
+    }
+    var tokenCopied by remember { mutableStateOf(false) }
+
     LaunchedEffect(Unit) {
         viewModel.refreshTelemetry()
+        if (BuildConfig.DEBUG && appCheckDebugToken.isNullOrBlank()) {
+            ensureLocalAppCheckDebugSecret(context) { resolved ->
+                appCheckDebugToken = resolved
+            }
+        }
     }
 
     Column(
@@ -223,6 +238,35 @@ fun SettingsScreen(
                 DiagnosticRow("Internal Storage", "${"%.1f".format(telemetry.storageFreeGb)} GB free / ${"%.1f".format(telemetry.storageTotalGb)} GB")
                 DiagnosticRow("Network", telemetry.networkStatus)
                 DiagnosticRow("Speech Engine", if (viewModel.isSpeechAvailable) "Ready" else "Unavailable on device")
+            }
+
+            if (BuildConfig.DEBUG) {
+                SectionCard(title = "APP CHECK DEBUG TOKEN") {
+                    Text(
+                        text = "Register this UUID in Firebase Console -> App Check -> Apps -> Janiya AI -> Manage debug tokens so Gemini works on this phone:",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = appCheckDebugToken ?: "Generating debug token...",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    OutlinedButton(
+                        enabled = !appCheckDebugToken.isNullOrBlank(),
+                        onClick = {
+                            val token = appCheckDebugToken ?: return@OutlinedButton
+                            val clipboard = context.getSystemService(ClipboardManager::class.java)
+                            clipboard?.setPrimaryClip(ClipData.newPlainText("App Check Debug Token", token))
+                            tokenCopied = true
+                        },
+                        modifier = Modifier.testTag("copy_app_check_token_button"),
+                    ) {
+                        Text(if (tokenCopied) "Token Copied" else "Copy Debug Token")
+                    }
+                }
             }
 
             SectionCard(title = "ACCOUNT & DATA") {

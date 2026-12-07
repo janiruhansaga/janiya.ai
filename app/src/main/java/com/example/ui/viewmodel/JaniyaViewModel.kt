@@ -359,9 +359,13 @@ class JaniyaViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "AI generation failed", e)
-                _responseState.value = AssistantResponseState.Error(
-                    e.localizedMessage ?: "Janiya AI encountered an error."
-                )
+                val rawMessage = e.localizedMessage.orEmpty()
+                val friendlyMessage = if (rawMessage.contains("app check", ignoreCase = true)) {
+                    "Firebase App Check token is invalid on this device. Open Settings -> App Check Debug Token, copy it, and register it in Firebase Console -> App Check -> Apps -> Janiya AI -> Manage debug tokens."
+                } else {
+                    rawMessage.ifBlank { "Janiya AI encountered an error." }
+                }
+                _responseState.value = AssistantResponseState.Error(friendlyMessage)
             }
         }
     }
