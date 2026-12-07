@@ -221,6 +221,7 @@ fun AuthScreen(
                         scope = scope,
                         onAuthCancelled = {
                             isLoading = false
+                            errorMessage = "Sign-in was cancelled. If the Google account picker did not appear, verify the APK is signed with the registered debug keystore."
                         },
                     )
                 },
