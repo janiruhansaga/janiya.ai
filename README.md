@@ -6,8 +6,12 @@ Janiya AI is an Android personal AI assistant powered by Firebase AI Logic, Clou
 
 This repository includes `.github/workflows/build-apk.yml`, which automatically builds an installable Android APK in GitHub Actions.
 
-### 1. Push to GitHub
-Push this project to your GitHub repository (`main` or `master` branch).
+### 1. Push to GitHub & Add `GOOGLE_SERVICES_JSON` Secret
+1. Push this project to your GitHub repository (`main` or `master` branch).
+2. In AI Studio's file explorer, open `app/google-services.json` and copy its contents.
+3. On GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**:
+   - Name: `GOOGLE_SERVICES_JSON`
+   - Secret: paste the contents of `app/google-services.json` (or upload `app/google-services.json` directly into `app/` if your repo is private).
 
 ### 2. Download the APK from GitHub Actions
 1. Open your repository on GitHub and click the **Actions** tab.
