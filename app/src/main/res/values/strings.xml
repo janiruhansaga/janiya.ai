@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Janiya AI</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="auth_subtitle">Your personal multilingual AI companion for voice, vision, device actions, and synced memory.</string>
+    <string name="nav_assistant">Assistant</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_settings">Settings</string>
+    <string name="mic_permission_needed">Microphone permission is needed for voice commands and continuous listening.</string>
+    <string name="grant_mic_permission">Enable Microphone</string>
+    <string name="input_hint">Ask Janiya in English, Sinhala, or Singlish…</string>
+    <string name="attach_screenshot">Analyze screenshot or photo</string>
+    <string name="voice_listen">Tap to speak</string>
+    <string name="voice_stop_listening">Stop listening</string>
+    <string name="voice_interrupt">Interrupt Janiya</string>
+    <string name="send_message">Send message</string>
+</resources>

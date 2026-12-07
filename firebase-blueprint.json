@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences and Janiya AI configuration for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["AUTO", "ENGLISH", "SINHALA", "SINGLISH"],
+          "description": "Preferred conversation and recognition language."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["SYSTEM", "DARK", "LIGHT"],
+          "description": "UI theme selection."
+        },
+        "voiceOutputEnabled": {
+          "type": "boolean",
+          "description": "Whether Text-to-Speech automatically reads assistant responses."
+        },
+        "continuousListening": {
+          "type": "boolean",
+          "description": "Whether hands-free continuous speech recognition loop is active."
+        },
+        "wakeWordEnabled": {
+          "type": "boolean",
+          "description": "Whether 'Hey Janiya' phrase gating is active during continuous listening."
+        },
+        "speechRate": {
+          "type": "number",
+          "description": "TTS speech rate between 0.5 and 2.0."
+        },
+        "customInstruction": {
+          "type": "string",
+          "description": "Optional user-authored assistant persona preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLanguage",
+        "themeMode",
+        "voiceOutputEnabled",
+        "continuousListening",
+        "wakeWordEnabled",
+        "speechRate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A conversation turn between the user and Janiya AI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "ASSISTANT", "SYSTEM"],
+          "description": "Message author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "languageTag": {
+          "type": "string",
+          "enum": ["AUTO", "ENGLISH", "SINHALA", "SINGLISH"],
+          "description": "Detected or selected language mode."
+        },
+        "hasAttachment": {
+          "type": "boolean",
+          "description": "Whether an image or screenshot was attached."
+        },
+        "attachmentLabel": {
+          "type": "string",
+          "description": "Optional short label for attached visual input."
+        },
+        "proposedActionType": {
+          "type": "string",
+          "description": "Optional proposed Android device action type."
+        },
+        "proposedActionPayload": {
+          "type": "string",
+          "description": "Optional action parameter payload."
+        },
+        "proposedActionLabel": {
+          "type": "string",
+          "description": "Optional human-readable action confirmation label."
+        },
+        "proposedActionStatus": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "CANCELLED", "EXECUTED"],
+          "description": "Current execution state of a proposed action."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "text",
+        "languageTag",
+        "hasAttachment",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Approved fact, user preference, or saved note stored in Janiya AI memory.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short title or summary of the memory."
+        },
+        "content": {
+          "type": "string",
+          "description": "Full memory content."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["FACT", "PREFERENCE", "NOTE"],
+          "description": "Classification of stored memory."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the memory is pinned for priority prompt context."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "content",
+        "category",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit log entry for device actions, tool invocations, and user approvals.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "actionType": {
+          "type": "string",
+          "description": "Action identifier."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Human-readable action summary."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["EXECUTED", "CANCELLED", "DENIED", "FAILED"],
+          "description": "Execution outcome status."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Optional execution result or error detail."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "actionType",
+        "summary",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user Janiya AI preferences and settings."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Per-user conversation history."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Per-user saved notes, preferences, and approved facts."
+    },
+    "/users/{userId}/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Per-user security and action audit log."
+    }
+  }
+}

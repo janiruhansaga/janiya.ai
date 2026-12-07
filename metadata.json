@@ -1,0 +1,6 @@
+{
+  "name": "Janiya AI",
+  "description": "Personal AI assistant with multilingual voice interaction (English, Sinhala, Singlish), screenshot vision analysis, Android quick actions, and cloud-synced memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
